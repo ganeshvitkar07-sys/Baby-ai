@@ -8,6 +8,9 @@ const firebaseConfig = {
   appId: "1:272884503647:web:564229b3a799251e0877ea"
 };
 
+const BABY_AI_BACKEND =
+  "https://script.google.com/macros/s/AKfycbxgCWjy3PLrvxU7foU3D79BIwnHIFYI5tE8w0KQaoEfVoJ-rg1DVzQP7ybkEYL4X_5Mjg/exec";
+
 function loadFirebase(url) {
   return new Promise((resolve, reject) => {
     const script = document.createElement("script");
@@ -18,7 +21,6 @@ function loadFirebase(url) {
   });
 }
 
-// Save Google user profile in Firestore
 async function saveUserProfile(user) {
   const db = firebase.firestore();
   const userRef = db.collection("users").doc(user.uid);
@@ -40,8 +42,6 @@ async function saveUserProfile(user) {
       createdAt: firebase.firestore.Timestamp.now()
     });
   }
-
-  console.log("BABY AI profile saved:", user.email);
 }
 
 async function startBabyAI() {
@@ -84,9 +84,9 @@ async function startBabyAI() {
 
         try {
           await saveUserProfile(user);
+          console.log("User profile saved.");
         } catch (error) {
-          console.error("Firestore Save Error:", error);
-          alert("Profile save failed: " + error.message);
+          console.error("Profile Error:", error);
         }
       } else {
         loginBtn.textContent = "Login";
@@ -102,10 +102,10 @@ async function startBabyAI() {
 
 startBabyAI();
 
-// Prepare Story Brief
+// GEMINI AI STORY GENERATOR
 const prepare = document.getElementById("prepareBtn");
 
-prepare.addEventListener("click", () => {
+prepare.addEventListener("click", async () => {
   const title = document.getElementById("storyTitle").value.trim();
   const story = document.getElementById("story").value.trim();
   const style = document.getElementById("style").value;
@@ -118,12 +118,49 @@ prepare.addEventListener("click", () => {
     return;
   }
 
-  notice.textContent =
-    "तुमचा Story Brief तयार आहे! शैली: " +
-    style + " | आवाज: " + voice;
+  prepare.disabled = true;
+  prepare.textContent = "AI कथा तयार करत आहे...";
+  notice.textContent = "कृपया थोडा वेळ थांबा...";
+
+  try {
+    const response = await fetch(BABY_AI_BACKEND, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify({
+        story:
+          "कथेचे नाव: " + title +
+          "\nकथेचा विषय: " + story +
+          "\nकार्टून शैली: " + style +
+          "\nआवाज: " + voice
+      })
+    });
+
+    const result = await response.json();
+
+    if (!response.ok || result.error) {
+      throw new Error(result.error || "AI request failed.");
+    }
+
+    if (!result.story) {
+      throw new Error("AI कडून कथा मिळाली नाही.");
+    }
+
+    notice.textContent = result.story;
+
+  } catch (error) {
+    console.error("Gemini Error:", error);
+    notice.textContent =
+      "कथा तयार झाली नाही. कृपया पुन्हा प्रयत्न करा. " +
+      error.message;
+  } finally {
+    prepare.disabled = false;
+    prepare.textContent = "Prepare Story Brief";
+  }
 });
 
-// Subscribe button
+// SUBSCRIBE BUTTON
 document.getElementById("subscribeBtn").addEventListener("click", () => {
   alert("Payment checkout will be enabled after payment gateway setup.");
 });
