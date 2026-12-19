@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BABY AI — Hindi Cartoon Video Maker</title>
+<meta name="description" content="Create Hindi cartoon stories and animated videos with BABY AI.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="logo">✦</span><span>BABY <b>AI</b><small>HINDI CARTOON STUDIO</small></span></a>
+  <nav><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="#studio">Create video</a></nav>
+  <button class="outline" id="loginBtn">Login</button>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow">✨ YOUR STORY. YOUR CARTOON.</div>
+    <h1>Turn Hindi stories<br>into <span>cartoon magic.</span></h1>
+    <p>Write a story, plan your scenes and bring your characters to life. Your creative studio for Hindi cartoon videos.</p>
+    <a class="primary" href="#studio">Start creating <span>→</span></a>
+    <div class="hero-note">Made for storytellers, families and creators.</div>
+  </div>
+  <div class="hero-art"><div class="sun"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+    <div class="character"><div class="hair"></div><div class="face"><i class="eye e1"></i><i class="eye e2"></i><i class="smile"></i></div><div class="body"></div><div class="arm a1"></div><div class="arm a2"></div></div>
+    <div class="spark s1">✦</div><div class="spark s2">✧</div><div class="bubble">नमस्ते! 👋</div>
+  </div>
+</section>
+<section class="stats"><div><b>20</b><span>Videos / month</span></div><div><b>5 min</b><span>Per video</span></div><div><b>Hindi</b><span>Story-first creation</span></div></section>
+<section id="features" class="section">
+  <div class="section-head"><span class="eyebrow">WHAT YOU CAN DO</span><h2>Your cartoon studio, all in one place</h2><p>Start with an idea and build it into a video, step by step.</p></div>
+  <div class="feature-grid">
+    <article><div class="ico">✍️</div><h3>Hindi Story Writer</h3><p>Develop a story, characters and dialogues in Hindi.</p></article>
+    <article><div class="ico">🎭</div><h3>Character Creator</h3><p>Plan memorable heroes, friends and story villains.</p></article>
+    <article><div class="ico">🎬</div><h3>Scene Planner</h3><p>Break your story into clear scenes and visual prompts.</p></article>
+    <article><div class="ico">🎙️</div><h3>Hindi Voice</h3><p>Prepare dialogue and voice direction for each character.</p></article>
+  </div>
+</section>
+<section id="studio" class="section studio">
+ <div class="section-head"><span class="eyebrow">CREATOR WORKSPACE</span><h2>Start a new cartoon</h2><p>This starter workspace prepares your story brief. AI generation will be connected in a later setup step.</p></div>
+ <div class="studio-card">
+  <label for="storyTitle">Video title</label><input id="storyTitle" placeholder="e.g. Chintu aur Jadui Jungle">
+  <label for="story">Write your story idea in Hindi</label><textarea id="story" rows="5" placeholder="एक छोटे से गाँव में चिंटू नाम का बच्चा रहता था..."></textarea>
+  <div class="two"><div><label for="style">Cartoon style</label><select id="style"><option>3D Cute Animation</option><option>2D Storybook</option><option>Anime-inspired</option><option>Classic Kids Cartoon</option></select></div><div><label for="voice">Voice language</label><select id="voice"><option>Hindi</option><option>Hindi — expressive narration</option></select></div></div>
+  <button class="primary" id="prepareBtn">Prepare my story brief →</button>
+  <p id="notice" class="notice" aria-live="polite"></p>
+ </div>
+</section>
+<section id="pricing" class="section pricing">
+ <div class="section-head"><span class="eyebrow">SIMPLE MEMBERSHIP</span><h2>One plan. More imagination.</h2><p>Planned subscription for BABY AI members.</p></div>
+ <div class="price-card"><span class="plan">PREMIUM MONTHLY</span><div class="price">₹1,000 <small>/ month</small></div><ul><li>20 videos per month</li><li>Up to 5 minutes per video</li><li>Hindi story and scene planning</li><li>Character and voice workflow</li><li>Video export when generation is connected</li></ul><button class="primary" id="subscribeBtn">Choose Premium</button><small class="fine">Payments are not enabled in this preview. Subscription checkout will be added after payment setup.</small></div>
+</section>
+</main>
+<footer><a class="brand" href="#"><span class="logo">✦</span><span>BABY <b>AI</b></span></a><span>© 2026 BABY AI. Create with imagination.</span></footer>
+<script src="app.js"></script>
+</body></html>
