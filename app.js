@@ -9,7 +9,7 @@ const firebaseConfig = {
 };
 
 const BABY_AI_BACKEND =
-  "https://script.google.com/macros/s/AKfycbxgCWjy3PLrvxU7foU3D79BIwnHIFYI5tE8w0KQaoEfVoJ-rg1DVzQP7ybkEYL4X_5Mjg/exec";
+  "https://script.google.com/macros/s/AKfycby225-AFFNPxvDQY2wco3tdU_Qn-eLXRDVFKAXmKDpF7DrxczGTdxe4x9zH6ttLcpooLg/exec";
 
 function loadFirebase(url) {
   return new Promise((resolve, reject) => {
