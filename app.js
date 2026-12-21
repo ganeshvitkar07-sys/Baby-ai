@@ -7,9 +7,8 @@ const firebaseConfig = {
   messagingSenderId: "272884503647",
   appId: "1:272884503647:web:564229b3a799251e0877ea"
 };
-
 const BABY_AI_BACKEND =
-https://script.google.com/macros/s/AKfycby225-AFFNPxvDQY2wco3tdU_Qn-eLXRDVFKAXmKDpF7DrxczGTdxe4x9zH6ttLcpooLg/exec
+"https://script.google.com/macros/s/AKfycby225-AFFNPxvDQY2wco3tdU_Qn-eLXRDVFKAXmKDpF7DrxczGTdxe4x9zH6ttLcpooLg/exec";
 
 function loadFirebase(url) {
   return new Promise((resolve, reject) => {
