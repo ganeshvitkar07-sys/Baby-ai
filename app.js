@@ -1,4 +1,3 @@
-
 const firebaseConfig = {
   apiKey: "AIzaSyCe3td23tTyfVzgubVy4J-m4hmtV8yyhSU",
   authDomain: "baby-ai-9b27b.firebaseapp.com",
@@ -7,6 +6,7 @@ const firebaseConfig = {
   messagingSenderId: "272884503647",
   appId: "1:272884503647:web:564229b3a799251e0877ea"
 };
+
 const BABY_AI_BACKEND =
 "https://script.google.com/macros/s/AKfycby225-AFFNPxvDQY2wco3tdU_Qn-eLXRDVFKAXmKDpF7DrxczGTdxe4x9zH6ttLcpooLg/exec";
 
@@ -22,25 +22,14 @@ function loadFirebase(url) {
 
 async function saveUserProfile(user) {
   const db = firebase.firestore();
-  const userRef = db.collection("users").doc(user.uid);
-  const userDoc = await userRef.get();
+  const ref = db.collection("users").doc(user.uid);
 
-  const profile = {
+  await ref.set({
+    uid: user.uid,
     displayName: user.displayName || "",
+    email: user.email || "",
     photoURL: user.photoURL || null
-  };
-
-  if (userDoc.exists) {
-    await userRef.update(profile);
-  } else {
-    await userRef.set({
-      uid: user.uid,
-      displayName: profile.displayName,
-      email: user.email,
-      photoURL: profile.photoURL,
-      createdAt: firebase.firestore.Timestamp.now()
-    });
-  }
+  }, { merge: true });
 }
 
 async function startBabyAI() {
@@ -48,11 +37,9 @@ async function startBabyAI() {
     await loadFirebase(
       "https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"
     );
-
     await loadFirebase(
       "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"
     );
-
     await loadFirebase(
       "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"
     );
@@ -63,57 +50,48 @@ async function startBabyAI() {
     const provider = new firebase.auth.GoogleAuthProvider();
     const loginBtn = document.getElementById("loginBtn");
 
-    loginBtn.addEventListener("click", async () => {
+    loginBtn.onclick = async () => {
       try {
         if (auth.currentUser) {
           await auth.signOut();
-          alert("You have logged out.");
         } else {
           await auth.signInWithPopup(provider);
         }
       } catch (error) {
         alert("Login Error: " + error.message);
       }
-    });
+    };
 
     auth.onAuthStateChanged(async user => {
-      if (user) {
-        loginBtn.textContent = "Logout";
-        loginBtn.title = user.email;
+      loginBtn.textContent = user ? "Logout" : "Login";
 
+      if (user) {
         try {
           await saveUserProfile(user);
-          console.log("User profile saved.");
         } catch (error) {
-          console.error("Profile Error:", error);
+          console.error(error);
         }
-      } else {
-        loginBtn.textContent = "Login";
-        loginBtn.title = "";
       }
     });
 
   } catch (error) {
     console.error("Firebase Error:", error);
-    alert("Firebase connection failed: " + error.message);
   }
 }
 
 startBabyAI();
 
-// GEMINI AI STORY GENERATOR
 const prepare = document.getElementById("prepareBtn");
+const notice = document.getElementById("notice");
 
 prepare.addEventListener("click", async () => {
   const title = document.getElementById("storyTitle").value.trim();
   const story = document.getElementById("story").value.trim();
   const style = document.getElementById("style").value;
   const voice = document.getElementById("voice").value;
-  const notice = document.getElementById("notice");
 
   if (!title || !story) {
-    notice.textContent =
-      "कृपया व्हिडिओचे नाव आणि हिंदी कथा लिहा.";
+    notice.textContent = "कृपया नाव आणि कथा लिहा.";
     return;
   }
 
@@ -131,37 +109,39 @@ prepare.addEventListener("click", async () => {
         story:
           "कथेचे नाव: " + title +
           "\nकथेचा विषय: " + story +
-          "\nमुख्य पात्र: दुर्वा. तिचा चेहरा, केस आणि गुलाबी फ्रॉक प्रत्येक दृश्यात सारखाच ठेवा." +
-          "\nदुर्वाचा आवाज: 6 वर्षांच्या मुलीसारखा गोड, निरागस, आनंदी आणि नैसर्गिक. हिंदी किंवा मराठीत स्पष्ट संवाद बोलावा." +
+          "\nमुख्य पात्र: दुर्वा. प्रत्येक दृश्यात चेहरा, केस आणि गुलाबी फ्रॉक सारखाच ठेवा." +
+          "\nआवाज: 6 वर्षांच्या मुलीसारखा गोड आणि नैसर्गिक." +
           "\nकार्टून शैली: " + style +
-          "\nआवाज: " + voice
+          "\nआवाज भाषा: " + voice +
+          "\nकथा हिंदीमध्ये स्पष्ट परिच्छेदांत लिहा."
       })
     });
 
     const result = await response.json();
 
     if (!response.ok || result.error) {
-      throw new Error(result.error || "AI request failed.");
+      throw new Error(result.error || "Request failed");
     }
 
     if (!result.story) {
-      throw new Error("AI कडून कथा मिळाली नाही.");
+      throw new Error("कथा मिळाली नाही.");
     }
 
+    notice.style.whiteSpace = "pre-wrap";
+    notice.style.textAlign = "left";
+    notice.style.lineHeight = "1.8";
+    notice.style.fontSize = "16px";
+    notice.style.color = "#24243b";
     notice.textContent = result.story;
 
   } catch (error) {
-    console.error("Gemini Error:", error);
-    notice.textContent =
-      "कथा तयार झाली नाही. कृपया पुन्हा प्रयत्न करा. " +
-      error.message;
+    notice.textContent = "Error: " + error.message;
   } finally {
     prepare.disabled = false;
-    prepare.textContent = "Prepare Story Brief";
+    prepare.textContent = "Prepare my story brief →";
   }
 });
 
-// SUBSCRIBE BUTTON
-document.getElementById("subscribeBtn").addEventListener("click", () => {
-  alert("Payment checkout will be enabled after payment gateway setup.");
-});
+document.getElementById("subscribeBtn").onclick = () => {
+  alert("Payment सुविधा लवकरच सुरू होईल.");
+};
