@@ -45,7 +45,20 @@
 <section id="studio" class="section studio">
  <div class="section-head"><span class="eyebrow">CREATOR WORKSPACE</span><h2>Start a new cartoon</h2><p>AI is ready to create your Hindi cartoon story.</p></div>
  <div class="studio-card">
-  <label for="storyTitle">Video title</label><input id="storyTitle" placeholder="e.g. Chintu aur Jadui Jungle">
+  
+<label for="storyType">कथेचा प्रकार निवडा</label>
+<select id="storyType">
+  <option value="मजेशीर साहस">मजेशीर साहस</option>
+  <option value="जादुई जंगल">जादुई जंगल</option>
+  <option value="प्राण्यांच्या गोष्टी">प्राण्यांच्या गोष्टी</option>
+  <option value="गावातील गोष्टी">गावातील गोष्टी</option>
+  <option value="अंतराळ सफर">अंतराळ सफर</option>
+  <option value="बोधकथा">बोधकथा</option>
+  <option value="रहस्य आणि शोध">रहस्य आणि शोध</option>
+  <option value="विनोदी गोष्ट">विनोदी गोष्ट</option>
+  <option value="नवीन कल्पना">पूर्णपणे नवीन कल्पना</option>
+</select>
+<label for="storyTitle">Video title</label><input id="storyTitle" placeholder="e.g. Chintu aur Jadui Jungle">
   <label for="story">Write your story idea in Hindi</label><textarea id="story" rows="5" placeholder="एक छोटे से गाँव में चिंटू नाम का बच्चा रहता था..."></textarea>
   <div class="two"><div><label for="style">Cartoon style</label><select id="style"><option>3D Cute Animation</option><option>2D Storybook</option><option>Anime-inspired</option><option>Classic Kids Cartoon</option></select></div><div><label for="voice">Voice language</label><select id="voice"><option>Hindi</option><option>Hindi — expressive narration</option></select></div></div>
   <button class="primary" id="prepareBtn">Prepare my story brief →</button>
