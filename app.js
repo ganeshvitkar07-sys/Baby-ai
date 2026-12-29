@@ -89,7 +89,7 @@ prepare.addEventListener("click", async () => {
   const story = document.getElementById("story").value.trim();
   const style = document.getElementById("style").value;
   const voice = document.getElementById("voice").value;
-
+const storyType = document.getElementById("storyType").value;
   if (!title || !story) {
     notice.textContent = "कृपया नाव आणि कथा लिहा.";
     return;
@@ -108,6 +108,7 @@ prepare.addEventListener("click", async () => {
       body: JSON.stringify({
         story:
           "कथेचे नाव: " + title +
+          "\nकथेचा प्रकार: " + storyType +
           "\nकथेचा विषय: " + story +
           "\nमुख्य पात्र: दुर्वा. प्रत्येक दृश्यात चेहरा, केस आणि गुलाबी फ्रॉक सारखाच ठेवा." +
           "\nआवाज: 6 वर्षांच्या मुलीसारखा गोड आणि नैसर्गिक." +
