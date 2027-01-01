@@ -146,3 +146,6 @@ const storyType = document.getElementById("storyType").value;
 document.getElementById("subscribeBtn").onclick = () => {
   alert("Payment सुविधा लवकरच सुरू होईल.");
 };
+document.getElementById("videoBtn").onclick = () => {
+  alert("Video generation setup in progress.");
+};
