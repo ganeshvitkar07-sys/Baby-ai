@@ -148,13 +148,14 @@ document.getElementById("subscribeBtn").onclick = () => {
 };
 document.getElementById("videoBtn").onclick = () => {
   speechSynthesis.cancel();
+
   const story = document.getElementById("notice").innerText;
   const voice = new SpeechSynthesisUtterance(story);
+
   voice.lang = "mr-IN";
   voice.rate = 0.9;
-  voice.rate = 0.9;
-voice.pitch = 1.4;
-voice.volume = 1;
-  voice.onend = () => speechSynthesis.cancel();
+  voice.pitch = 1.4;
+  voice.volume = 1;
+
   speechSynthesis.speak(voice);
 };
