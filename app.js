@@ -155,5 +155,6 @@ document.getElementById("videoBtn").onclick = () => {
   voice.rate = 0.9;
 voice.pitch = 1.4;
 voice.volume = 1;
+  voice.onend = () => speechSynthesis.cancel();
   speechSynthesis.speak(voice);
 };
