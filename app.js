@@ -152,5 +152,8 @@ document.getElementById("videoBtn").onclick = () => {
   const voice = new SpeechSynthesisUtterance(story);
   voice.lang = "mr-IN";
   voice.rate = 0.9;
+  voice.rate = 0.9;
+voice.pitch = 1.4;
+voice.volume = 1;
   speechSynthesis.speak(voice);
 };
