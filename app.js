@@ -147,9 +147,10 @@ document.getElementById("subscribeBtn").onclick = () => {
   alert("Payment सुविधा लवकरच सुरू होईल.");
 };
 document.getElementById("videoBtn").onclick = () => {
-  const story = document.getElementById("notice")?.textContent;
-  if (!story) return alert("आधी कथा तयार करा.");
+  speechSynthesis.cancel();
+  const story = document.getElementById("notice").innerText;
   const voice = new SpeechSynthesisUtterance(story);
   voice.lang = "mr-IN";
+  voice.rate = 0.9;
   speechSynthesis.speak(voice);
 };
